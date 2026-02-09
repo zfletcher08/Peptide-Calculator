@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A4D68">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Peptide Calc">
+    <meta name="description" content="Professional peptide compounding calculator">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>Peptide Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A4D68;
+            --primary-light: #088395;
+            --accent: #05C3DD;
+            --bg-main: #F8FAFB;
+            --bg-card: #FFFFFF;
+            --text-dark: #1A2332;
+            --text-mid: #4A5568;
+            --text-light: #718096;
+            --border: #E2E8F0;
+            --success: #38B2AC;
+            --warning: #ED8936;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0A4D68 0%, #088395 50%, #05C3DD 100%);
+            background-attachment: fixed;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            background: linear-gradient(135deg, #0A4D68 0%, #088395 50%, #05C3DD 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section.hidden {
+            display: none;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            padding: 2rem;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-logo {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .hero-stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: left;
+        }
+
+        .hero-feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .hero-feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-feature-desc {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-cta-button {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0A4D68;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 2rem;
+        }
+
+        .hero-cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-disclaimer {
+            margin-top: 3rem;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* APP SECTION */
+        .app-section {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        .back-to-hero {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-to-hero:hover {
+            background: white;
+            transform: translateX(-5px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 3rem;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            font-family: 'IBM Plex Sans', sans-serif;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .tab.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.25);
+            border-bottom-color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            color: var(--text-mid);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-mid);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        input, select {
+            padding: 0.875rem 1rem;
+            border: 2px solid rgba(10, 77, 104, 0.2);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(5, 195, 221, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(10, 77, 104, 0.3);
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(10, 77, 104, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .results {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+            border: 2px solid rgba(5, 195, 221, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .results h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-item {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .result-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .result-unit {
+            font-size: 0.875rem;
+            color: var(--text-mid);
+            margin-left: 0.25rem;
+        }
+
+        .reference-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+
+        .reference-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .reference-table th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        .reference-table th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        .reference-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875rem;
+        }
+
+        .reference-table tr:nth-child(even) {
+            background: var(--bg-main);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.85) 100%);
+            border-left: 4px solid var(--warning);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-mid);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .syringe-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            border: 2px solid rgba(10, 77, 104, 0.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .syringe-title {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .syringe {
+            position: relative;
+            width: 450px;
+            height: 130px;
+            margin: 0 auto;
+        }
+
+        .syringe-body {
+            position: absolute;
+            left: 50px;
+            top: 30px;
+            width: 350px;
+            height: 70px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(230, 240, 250, 0.8) 50%, rgba(255, 255, 255, 0.9) 100%);
+            border: 3px solid #333;
+            border-radius: 5px;
+        }
+
+        .syringe-liquid {
+            position: absolute;
+            left: 50px;
+            top: 30px;
+            height: 70px;
+            background: linear-gradient(to bottom, rgba(237, 137, 54, 0.6) 0%, rgba(237, 137, 54, 0.8) 50%, rgba(237, 137, 54, 0.7) 100%);
+            border-radius: 5px 0 0 5px;
+            border-right: 2px solid rgba(237, 137, 54, 0.9);
+        }
+
+        .syringe-markings {
+            position: absolute;
+            left: 50px;
+            top: 105px;
+            width: 350px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .marking {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            position: relative;
+        }
+
+        .marking::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 10px;
+            background: #333;
+            margin-bottom: 3px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+            
+            .hero-logo {
+                font-size: 4rem;
+            }
+            
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+            }
+            
+            .hero-stat-number {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .syringe {
+                width: 100%;
+                max-width: 450px;
+                transform: scale(0.85);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <div class="hero-section" id="heroSection">
+        <div class="hero-container">
+            <div class="hero-logo">💉</div>
+            <h1 class="hero-title">Peptide Calculator</h1>
+            <p class="hero-tagline">Professional Compounding Made Simple</p>
+
+            <div class="hero-badges">
+                <span class="hero-badge">✓ PWA Enabled</span>
+                <span class="hero-badge">✓ Works Offline</span>
+                <span class="hero-badge">✓ iOS & Android</span>
+                <span class="hero-badge">✓ 24 Peptides</span>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">24+</div>
+                    <div class="hero-stat-label">Peptides</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">3</div>
+                    <div class="hero-stat-label">Calculators</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">100%</div>
+                    <div class="hero-stat-label">Free</div>
+                </div>
+            </div>
+
+            <div class="hero-features">
+                <div class="hero-feature-card" onclick="showAppWithTab('reconstitution')" style="cursor: pointer;">
+                    <div class="hero-feature-icon">🧪</div>
+                    <div class="hero-feature-title">Reconstitution</div>
+                    <div class="hero-feature-desc">
+                        Calculate final concentration when mixing peptides with bacteriostatic water
+                    </div>
+                </div>
+
+                <div class="hero-feature-card" onclick="showAppWithTab('dosing')" style="cursor: pointer;">
+                    <div class="hero-feature-icon">💊</div>
+                    <div class="hero-feature-title">Dosing</div>
+                    <div class="hero-feature-desc">
+                        Determine exact injection volume based on your desired dose and concentration
+                    </div>
+                </div>
+
+                <div class="hero-feature-card" onclick="showAppWithTab('reference')" style="cursor: pointer;">
+                    <div class="hero-feature-icon">📋</div>
+                    <div class="hero-feature-title">Reference</div>
+                    <div class="hero-feature-desc">
+                        Comprehensive guide with vial sizes, dosing ranges, and storage requirements
+                    </div>
+                </div>
+            </div>
+
+            <button class="hero-cta-button" onclick="showApp()">
+                Launch Calculator →
+            </button>
+
+            <div class="hero-disclaimer">
+                <p>⚠️ For informational purposes only. Always follow prescriber instructions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP SECTION -->
+    <div class="app-section" id="appSection">
+        <button class="back-to-hero" onclick="showHero()">← Back to Home</button>
+        
+        <div class="container">
+            <header>
+                <h1>💉 Peptide Calculator</h1>
+                <p class="subtitle">Professional reconstitution and dosing tools</p>
+            </header>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('reconstitution')">Reconstitution</button>
+                <button class="tab" onclick="switchTab('dosing')">Dosing</button>
+                <button class="tab" onclick="switchTab('reference')">Reference</button>
+            </div>
+
+            <!-- RECONSTITUTION TAB -->
+            <div id="reconstitution" class="tab-content active">
+                <div class="card">
+                    <h2>🧪 Reconstitution Calculator</h2>
+                    
+                    <!-- Standard Calculator -->
+                    <h3 style="color: var(--text-mid); font-size: 1.1rem; margin-bottom: 1rem;">Standard Method</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Peptide Name</label>
+                            <select id="peptideName">
+                                <option value="">Select peptide...</option>
+                                <option value="Tirzepatide">Tirzepatide</option>
+                                <option value="Semaglutide">Semaglutide</option>
+                                <option value="Retatrutide">Retatrutide</option>
+                                <option value="HGH">HGH (Growth Hormone)</option>
+                                <option value="BPC-157">BPC-157</option>
+                                <option value="TB-500">TB-500</option>
+                                <option value="GHK-Cu">GHK-Cu</option>
+                                <option value="MT2">MT2 (Melanotan II)</option>
+                                <option value="MT1">MT1 (Melanotan I)</option>
+                                <option value="PT-141">PT-141 (Bremelanotide)</option>
+                                <option value="DSIP">DSIP</option>
+                                <option value="Glow">Glow (NAD+)</option>
+                                <option value="Ipamorelin">Ipamorelin</option>
+                                <option value="CJC-1295">CJC-1295</option>
+                                <option value="Sermorelin">Sermorelin</option>
+                                <option value="Tesamorelin">Tesamorelin</option>
+                                <option value="AOD-9604">AOD-9604</option>
+                                <option value="MOTS-c">MOTS-c</option>
+                                <option value="Epitalon">Epitalon</option>
+                                <option value="Thymosin Alpha-1">Thymosin Alpha-1</option>
+                                <option value="Selank">Selank</option>
+                                <option value="Semax">Semax</option>
+                                <option value="Glutathione">Glutathione</option>
+                                <option value="NAD+">NAD+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Vial Size (mg)</label>
+                            <input type="number" id="vialSize" placeholder="e.g., 10" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Bacteriostatic Water (mL)</label>
+                            <input type="number" id="bacWater" placeholder="e.g., 2" step="0.1">
+                        </div>
+                    </div>
+                    <button class="btn" onclick="calculateReconstitution()">Calculate Reconstitution</button>
+                    <div id="reconResults"></div>
+
+                    <!-- Divider -->
+                    <div style="border-top: 2px solid var(--border); margin: 3rem 0;"></div>
+
+                    <!-- Reverse Calculator -->
+                    <h3 style="color: var(--text-mid); font-size: 1.1rem; margin-bottom: 1rem;">Target Dose Method</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">Enter your desired dose per 0.1mL and we'll calculate how much BAC water to add</p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Peptide Name</label>
+                            <select id="peptideNameReverse">
+                                <option value="">Select peptide...</option>
+                                <option value="Tirzepatide">Tirzepatide</option>
+                                <option value="Semaglutide">Semaglutide</option>
+                                <option value="Retatrutide">Retatrutide</option>
+                                <option value="HGH">HGH (Growth Hormone)</option>
+                                <option value="BPC-157">BPC-157</option>
+                                <option value="TB-500">TB-500</option>
+                                <option value="GHK-Cu">GHK-Cu</option>
+                                <option value="MT2">MT2 (Melanotan II)</option>
+                                <option value="MT1">MT1 (Melanotan I)</option>
+                                <option value="PT-141">PT-141 (Bremelanotide)</option>
+                                <option value="DSIP">DSIP</option>
+                                <option value="Glow">Glow (NAD+)</option>
+                                <option value="Ipamorelin">Ipamorelin</option>
+                                <option value="CJC-1295">CJC-1295</option>
+                                <option value="Sermorelin">Sermorelin</option>
+                                <option value="Tesamorelin">Tesamorelin</option>
+                                <option value="AOD-9604">AOD-9604</option>
+                                <option value="MOTS-c">MOTS-c</option>
+                                <option value="Epitalon">Epitalon</option>
+                                <option value="Thymosin Alpha-1">Thymosin Alpha-1</option>
+                                <option value="Selank">Selank</option>
+                                <option value="Semax">Semax</option>
+                                <option value="Glutathione">Glutathione</option>
+                                <option value="NAD+">NAD+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Vial Size (mg)</label>
+                            <input type="number" id="vialSizeReverse" placeholder="e.g., 10" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Desired Dose per 0.1mL (mg)</label>
+                            <input type="number" id="targetDose" placeholder="e.g., 0.5" step="0.01" oninput="calculateReverseReconstitution()">
+                        </div>
+                    </div>
+                    <div id="reverseReconResults"></div>
+                </div>
+            </div>
+
+            <!-- DOSING TAB -->
+            <div id="dosing" class="tab-content">
+                <div class="card">
+                    <h2>💊 Dosing Calculator</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Peptide Name</label>
+                            <select id="dosingPeptideName" onchange="updateDoseOptions()">
+                                <option value="">Select peptide...</option>
+                                <option value="Tirzepatide">Tirzepatide</option>
+                                <option value="Semaglutide">Semaglutide</option>
+                                <option value="Retatrutide">Retatrutide</option>
+                                <option value="HGH">HGH (Growth Hormone)</option>
+                                <option value="BPC-157">BPC-157</option>
+                                <option value="TB-500">TB-500</option>
+                                <option value="GHK-Cu">GHK-Cu</option>
+                                <option value="MT2">MT2 (Melanotan II)</option>
+                                <option value="MT1">MT1 (Melanotan I)</option>
+                                <option value="PT-141">PT-141 (Bremelanotide)</option>
+                                <option value="DSIP">DSIP</option>
+                                <option value="Glow">Glow (NAD+)</option>
+                                <option value="Ipamorelin">Ipamorelin</option>
+                                <option value="CJC-1295">CJC-1295</option>
+                                <option value="Sermorelin">Sermorelin</option>
+                                <option value="Tesamorelin">Tesamorelin</option>
+                                <option value="AOD-9604">AOD-9604</option>
+                                <option value="MOTS-c">MOTS-c</option>
+                                <option value="Epitalon">Epitalon</option>
+                                <option value="Thymosin Alpha-1">Thymosin Alpha-1</option>
+                                <option value="Selank">Selank</option>
+                                <option value="Semax">Semax</option>
+                                <option value="Glutathione">Glutathione</option>
+                                <option value="NAD+">NAD+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Concentration (mg/mL)</label>
+                            <input type="number" id="concentration" placeholder="e.g., 5" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Desired Dose</label>
+                            <select id="desiredDose" onchange="handleDoseSelection()">
+                                <option value="">Select peptide first...</option>
+                            </select>
+                            <input type="number" id="customDoseInput" placeholder="Or enter custom dose..." step="0.01" style="display: none; margin-top: 0.5rem;">
+                        </div>
+                        <div class="form-group">
+                            <label>Frequency (per week)</label>
+                            <input type="number" id="frequency" placeholder="e.g., 1" step="1">
+                        </div>
+                    </div>
+                    <button class="btn" onclick="calculateDosing()">Calculate Dosing</button>
+                    <div id="dosingResults"></div>
+                </div>
+            </div>
+
+            <!-- REFERENCE TAB -->
+            <div id="reference" class="tab-content">
+                <div class="card">
+                    <h2>📋 Peptide Reference Guide</h2>
+                    <table class="reference-table">
+                        <thead>
+                            <tr>
+                                <th>Peptide</th>
+                                <th>Common Vial Sizes</th>
+                                <th>Typical Dosing Range</th>
+                                <th>Storage</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tirzepatide</strong></td>
+                                <td>5mg, 10mg, 15mg</td>
+                                <td>2.5-15mg weekly</td>
+                                <td>Refrigerate</td>
+                                <td>GIP/GLP-1 dual agonist</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semaglutide</strong></td>
+                                <td>2.5mg, 5mg, 10mg</td>
+                                <td>0.25-2.4mg weekly</td>
+                                <td>Refrigerate</td>
+                                <td>GLP-1 agonist</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Retatrutide</strong></td>
+                                <td>5mg, 10mg, 12mg</td>
+                                <td>4-12mg weekly</td>
+                                <td>Refrigerate</td>
+                                <td>Triple agonist</td>
+                            </tr>
+                            <tr>
+                                <td><strong>HGH</strong></td>
+                                <td>5mg (15 IU), 10mg (30 IU)</td>
+                                <td>1-6 IU daily</td>
+                                <td>Refrigerate</td>
+                                <td>Human growth hormone, ~3 IU per mg</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BPC-157</strong></td>
+                                <td>5mg, 10mg</td>
+                                <td>250-500mcg daily</td>
+                                <td>Refrigerate</td>
+                                <td>Healing peptide</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TB-500</strong></td>
+                                <td>5mg, 10mg</td>
+                                <td>2-5mg 2x/week</td>
+                                <td>Refrigerate</td>
+                                <td>Thymosin Beta-4, tissue repair</td>
+                            </tr>
+                            <tr>
+                                <td><strong>GHK-Cu</strong></td>
+                                <td>50mg, 75mg, 200mg</td>
+                                <td>1-3mg daily</td>
+                                <td>Refrigerate</td>
+                                <td>Copper peptide, skin/hair/wound healing</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="info-box">
+                        <strong>⚠️ IMPORTANT SAFETY NOTES:</strong><br>
+                        • These are general reference ranges only<br>
+                        • Always follow prescriber instructions<br>
+                        • Verify all calculations before administration<br>
+                        • Store reconstituted peptides in refrigerator<br>
+                        • Use bacteriostatic water for reconstitution
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functions
+        function showApp() {
+            document.getElementById('heroSection').classList.add('hidden');
+            document.getElementById('appSection').classList.add('active');
+        }
+
+        function showHero() {
+            document.getElementById('heroSection').classList.remove('hidden');
+            document.getElementById('appSection').classList.remove('active');
+        }
+
+        function showAppWithTab(tabName) {
+            // Show the app
+            document.getElementById('heroSection').classList.add('hidden');
+            document.getElementById('appSection').classList.add('active');
+            
+            // Switch to the specified tab
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            document.querySelector(`.tab[onclick*="${tabName}"]`).classList.add('active');
+        }
+
+        // Peptide dose data
+        const peptideDoses = {
+            'Tirzepatide': [2.5, 5, 7.5, 10, 12.5, 15],
+            'Semaglutide': [0.25, 0.5, 1, 1.7, 2.4],
+            'Retatrutide': [4, 6, 8, 10, 12],
+            'HGH': [1, 2, 3, 4, 5, 6],
+            'BPC-157': [0.25, 0.5, 0.75, 1],
+            'TB-500': [2, 2.5, 3, 4, 5],
+            'GHK-Cu': [1, 1.5, 2, 2.5, 3],
+            'MT2': [0.25, 0.5, 0.75, 1],
+            'MT1': [0.5, 0.75, 1],
+            'PT-141': [0.5, 1, 1.5, 2],
+            'DSIP': [0.1, 0.2, 0.3],
+            'Glow': [50, 100, 150, 200, 250],
+            'Ipamorelin': [0.2, 0.25, 0.3],
+            'CJC-1295': [1, 1.5, 2],
+            'Sermorelin': [0.2, 0.3, 0.4, 0.5],
+            'Tesamorelin': [2],
+            'AOD-9604': [0.3],
+            'MOTS-c': [5, 7.5, 10],
+            'Epitalon': [5, 7.5, 10],
+            'Thymosin Alpha-1': [1.6, 2, 2.5, 3],
+            'Selank': [0.25, 0.5],
+            'Semax': [0.3, 0.4, 0.5, 0.6],
+            'Glutathione': [200, 400, 600],
+            'NAD+': [50, 100, 150, 200, 250]
+        };
+
+        const peptideUnits = {
+            'HGH': 'IU'
+        };
+
+        const peptideReference = {
+            'Tirzepatide': {
+                vialSizes: '5mg, 10mg, 15mg',
+                dosingRange: '2.5-15mg weekly',
+                storage: 'Refrigerate',
+                notes: 'GIP/GLP-1 dual agonist'
+            },
+            'Semaglutide': {
+                vialSizes: '2.5mg, 5mg, 10mg',
+                dosingRange: '0.25-2.4mg weekly',
+                storage: 'Refrigerate',
+                notes: 'GLP-1 agonist'
+            },
+            'Retatrutide': {
+                vialSizes: '5mg, 10mg, 12mg',
+                dosingRange: '4-12mg weekly',
+                storage: 'Refrigerate',
+                notes: 'Triple agonist (GIP/GLP-1/Glucagon)'
+            },
+            'HGH': {
+                vialSizes: '5mg (15 IU), 10mg (30 IU)',
+                dosingRange: '1-6 IU daily',
+                storage: 'Refrigerate',
+                notes: 'Human growth hormone, ~3 IU per mg'
+            },
+            'BPC-157': {
+                vialSizes: '5mg, 10mg',
+                dosingRange: '250-500mcg daily',
+                storage: 'Refrigerate',
+                notes: 'Healing/recovery peptide'
+            },
+            'TB-500': {
+                vialSizes: '5mg, 10mg',
+                dosingRange: '2-5mg 2x/week',
+                storage: 'Refrigerate',
+                notes: 'Thymosin Beta-4, tissue repair'
+            },
+            'GHK-Cu': {
+                vialSizes: '50mg, 75mg, 200mg',
+                dosingRange: '1-3mg daily',
+                storage: 'Refrigerate',
+                notes: 'Copper peptide, skin/hair/wound healing'
+            },
+            'MT2': {
+                vialSizes: '10mg',
+                dosingRange: '0.25-1mg as needed',
+                storage: 'Refrigerate',
+                notes: 'Tanning, libido enhancement'
+            },
+            'MT1': {
+                vialSizes: '10mg',
+                dosingRange: '0.5-1mg as needed',
+                storage: 'Refrigerate',
+                notes: 'Tanning, fewer side effects than MT2'
+            },
+            'PT-141': {
+                vialSizes: '10mg',
+                dosingRange: '0.5-2mg as needed',
+                storage: 'Refrigerate',
+                notes: 'Bremelanotide, libido enhancement for men & women'
+            },
+            'DSIP': {
+                vialSizes: '2mg, 5mg',
+                dosingRange: '100-300mcg before bed',
+                storage: 'Refrigerate',
+                notes: 'Delta sleep-inducing peptide'
+            },
+            'Glow': {
+                vialSizes: '100mg, 250mg, 500mg',
+                dosingRange: '50-250mg 2-3x/week',
+                storage: 'Refrigerate',
+                notes: 'NAD+ precursor blend, anti-aging'
+            },
+            'Ipamorelin': {
+                vialSizes: '2mg, 5mg',
+                dosingRange: '200-300mcg 2-3x/day',
+                storage: 'Refrigerate',
+                notes: 'GHRP, growth hormone secretagogue'
+            },
+            'CJC-1295': {
+                vialSizes: '2mg, 5mg',
+                dosingRange: '1-2mg 1-2x/week',
+                storage: 'Refrigerate',
+                notes: 'GHRH analog, often stacked with Ipamorelin'
+            },
+            'Sermorelin': {
+                vialSizes: '2mg, 5mg, 15mg',
+                dosingRange: '200-500mcg daily',
+                storage: 'Refrigerate',
+                notes: 'GHRH analog, anti-aging'
+            },
+            'Tesamorelin': {
+                vialSizes: '2mg',
+                dosingRange: '2mg daily',
+                storage: 'Refrigerate',
+                notes: 'GHRH analog, visceral fat reduction'
+            },
+            'AOD-9604': {
+                vialSizes: '2mg, 5mg',
+                dosingRange: '300mcg daily',
+                storage: 'Refrigerate',
+                notes: 'Fat loss peptide, HGH fragment'
+            },
+            'MOTS-c': {
+                vialSizes: '5mg, 10mg',
+                dosingRange: '5-10mg 2-3x/week',
+                storage: 'Refrigerate',
+                notes: 'Mitochondrial peptide, metabolism boost'
+            },
+            'Epitalon': {
+                vialSizes: '10mg, 50mg',
+                dosingRange: '5-10mg daily (cycles)',
+                storage: 'Refrigerate',
+                notes: 'Longevity peptide, telomerase activator'
+            },
+            'Thymosin Alpha-1': {
+                vialSizes: '5mg, 10mg',
+                dosingRange: '1.6-3mg 2x/week',
+                storage: 'Refrigerate',
+                notes: 'Immune system support, anti-viral'
+            },
+            'Selank': {
+                vialSizes: '5mg',
+                dosingRange: '250-500mcg daily',
+                storage: 'Refrigerate',
+                notes: 'Anxiolytic, cognitive enhancement'
+            },
+            'Semax': {
+                vialSizes: '5mg, 10mg',
+                dosingRange: '300-600mcg daily',
+                storage: 'Refrigerate',
+                notes: 'Nootropic, cognitive enhancement'
+            },
+            'Glutathione': {
+                vialSizes: '200mg, 600mg, 1200mg',
+                dosingRange: '200-600mg 2-3x/week',
+                storage: 'Refrigerate',
+                notes: 'Master antioxidant, skin brightening'
+            },
+            'NAD+': {
+                vialSizes: '100mg, 250mg, 500mg',
+                dosingRange: '50-250mg 1-3x/week',
+                storage: 'Refrigerate',
+                notes: 'Cellular energy, anti-aging, DNA repair'
+            }
+        };
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function updateDoseOptions() {
+            const peptideSelect = document.getElementById('dosingPeptideName');
+            const doseSelect = document.getElementById('desiredDose');
+            const customInput = document.getElementById('customDoseInput');
+            const selectedPeptide = peptideSelect.value;
+            
+            doseSelect.innerHTML = '<option value="">Select dose...</option>';
+            customInput.style.display = 'none';
+            customInput.value = '';
+            
+            if (selectedPeptide && peptideDoses[selectedPeptide]) {
+                const doses = peptideDoses[selectedPeptide];
+                const unit = peptideUnits[selectedPeptide] || 'mg';
+                
+                doses.forEach(dose => {
+                    const option = document.createElement('option');
+                    option.value = dose;
+                    option.textContent = `${dose} ${unit}`;
+                    doseSelect.appendChild(option);
+                });
+                
+                const customOption = document.createElement('option');
+                customOption.value = 'custom';
+                customOption.textContent = 'Custom dose...';
+                doseSelect.appendChild(customOption);
+                
+                customInput.placeholder = `Or enter custom dose (${unit})...`;
+            }
+        }
+
+        function handleDoseSelection() {
+            const doseSelect = document.getElementById('desiredDose');
+            const customInput = document.getElementById('customDoseInput');
+            
+            if (doseSelect.value === 'custom') {
+                customInput.style.display = 'block';
+                customInput.focus();
+            } else {
+                customInput.style.display = 'none';
+                customInput.value = '';
+            }
+        }
+
+        function calculateReconstitution() {
+            const vialSize = parseFloat(document.getElementById('vialSize').value);
+            const bacWater = parseFloat(document.getElementById('bacWater').value);
+            const peptideName = document.getElementById('peptideName').value;
+
+            if (!vialSize || !bacWater) {
+                alert('Please enter vial size and bacteriostatic water volume');
+                return;
+            }
+
+            const concentration = vialSize / bacWater;
+            const dose01ml = concentration * 0.1;
+            const dose05ml = concentration * 0.5;
+            const dose1ml = concentration * 1.0;
+
+            // Auto-fill dosing tab
+            document.getElementById('dosingPeptideName').value = peptideName;
+            document.getElementById('concentration').value = concentration.toFixed(2);
+            updateDoseOptions(); // Update dose dropdown for selected peptide
+
+            document.getElementById('reconResults').innerHTML = `
+                <div class="results">
+                    <h3>Results for ${peptideName || 'Peptide'}</h3>
+                    <div class="result-grid">
+                        <div class="result-item" style="background: linear-gradient(135deg, #38B2AC 0%, #2C7A7B 100%); color: white; grid-column: span 2;">
+                            <div class="result-label" style="color: rgba(255,255,255,0.9);">Final Concentration</div>
+                            <div class="result-value" style="color: white; font-size: 2rem;">${concentration.toFixed(2)}<span class="result-unit">mg/mL</span></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Dose per 0.1mL</div>
+                            <div class="result-value">${dose01ml.toFixed(3)}<span class="result-unit">mg</span></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Dose per 0.5mL</div>
+                            <div class="result-value">${dose05ml.toFixed(2)}<span class="result-unit">mg</span></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Dose per 1.0mL</div>
+                            <div class="result-value">${dose1ml.toFixed(2)}<span class="result-unit">mg</span></div>
+                        </div>
+                    </div>
+                    <div class="info-box" style="border-left-color: #38B2AC; background: linear-gradient(135deg, rgba(56, 178, 172, 0.15) 0%, rgba(56, 178, 172, 0.1) 100%);">
+                        <strong>✅ Ready for Dosing:</strong> Peptide and concentration have been automatically loaded into the Dosing tab. Click the Dosing tab to calculate your injection volume!
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateReverseReconstitution() {
+            const vialSize = parseFloat(document.getElementById('vialSizeReverse').value);
+            const targetDosePer01ml = parseFloat(document.getElementById('targetDose').value);
+            const peptideName = document.getElementById('peptideNameReverse').value;
+
+            if (!vialSize || !targetDosePer01ml) {
+                document.getElementById('reverseReconResults').innerHTML = '';
+                return;
+            }
+
+            // If dose per 0.1mL = targetDosePer01ml, then concentration per 1mL = targetDosePer01ml * 10
+            const targetConcentration = targetDosePer01ml * 10;
+            const bacWaterNeeded = vialSize / targetConcentration;
+            const dose05ml = targetConcentration * 0.5;
+            const dose1ml = targetConcentration * 1.0;
+
+            // Auto-fill dosing tab
+            document.getElementById('dosingPeptideName').value = peptideName;
+            document.getElementById('concentration').value = targetConcentration.toFixed(2);
+            updateDoseOptions(); // Update dose dropdown for selected peptide
+
+            document.getElementById('reverseReconResults').innerHTML = `
+                <div class="results" style="margin-top: 1.5rem;">
+                    <h3>Results for ${peptideName || 'Peptide'}</h3>
+                    <div class="result-grid">
+                        <div class="result-item" style="background: linear-gradient(135deg, #ED8936 0%, #DD6B20 100%); color: white; grid-column: span 2;">
+                            <div class="result-label" style="color: rgba(255,255,255,0.9);">BAC Water Needed</div>
+                            <div class="result-value" style="color: white; font-size: 2rem;">${bacWaterNeeded.toFixed(2)}<span class="result-unit">mL</span></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Final Concentration</div>
+                            <div class="result-value">${targetConcentration.toFixed(2)}<span class="result-unit">mg/mL</span></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Vial Size</div>
+                            <div class="result-value">${vialSize.toFixed(1)}<span class="result-unit">mg</span></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Dose per 0.1mL</div>
+                            <div class="result-value">${targetDosePer01ml.toFixed(3)}<span class="result-unit">mg</span></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Dose per 0.5mL</div>
+                            <div class="result-value">${dose05ml.toFixed(2)}<span class="result-unit">mg</span></div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Dose per 1.0mL</div>
+                            <div class="result-value">${dose1ml.toFixed(2)}<span class="result-unit">mg</span></div>
+                        </div>
+                    </div>
+                    <div class="info-box" style="border-left-color: #ED8936;">
+                        <strong>💡 Instructions:</strong> Add ${bacWaterNeeded.toFixed(2)} mL of bacteriostatic water to your ${vialSize.toFixed(1)} mg vial to achieve ${targetDosePer01ml.toFixed(3)} mg per 0.1mL (${targetConcentration.toFixed(2)} mg/mL concentration).
+                    </div>
+                    <div class="info-box" style="border-left-color: #38B2AC; background: linear-gradient(135deg, rgba(56, 178, 172, 0.15) 0%, rgba(56, 178, 172, 0.1) 100%); margin-top: 1rem;">
+                        <strong>✅ Ready for Dosing:</strong> Peptide and concentration have been automatically loaded into the Dosing tab. Click the Dosing tab to calculate your injection volume!
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateDosing() {
+            const concentration = parseFloat(document.getElementById('concentration').value);
+            const doseSelect = document.getElementById('desiredDose');
+            const customInput = document.getElementById('customDoseInput');
+            const frequency = parseFloat(document.getElementById('frequency').value);
+            const peptideName = document.getElementById('dosingPeptideName').value;
+            const unit = peptideUnits[peptideName] || 'mg';
+            
+            let desiredDose = null;
+            
+            if (customInput.value && customInput.style.display !== 'none') {
+                desiredDose = parseFloat(customInput.value);
+            } else if (doseSelect.value && doseSelect.value !== 'custom') {
+                desiredDose = parseFloat(doseSelect.value);
+            }
+
+            if (!concentration || !desiredDose || !frequency) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const volumeToInject = desiredDose / concentration;
+            const weeklyTotal = desiredDose * frequency;
+            const units = volumeToInject * 100;
+            const liquidWidth = Math.min((350 * volumeToInject), 350);
+
+            // Get peptide reference info
+            const refInfo = peptideReference[peptideName] || null;
+            let referenceHTML = '';
+            
+            if (refInfo) {
+                referenceHTML = `
+                    <div class="info-box" style="border-left-color: var(--primary); background: linear-gradient(135deg, rgba(10, 77, 104, 0.1) 0%, rgba(10, 77, 104, 0.05) 100%); margin-top: 1.5rem;">
+                        <strong>📋 ${peptideName} Reference Information:</strong><br><br>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.5rem;">
+                            <div><strong>Vial Sizes:</strong> ${refInfo.vialSizes}</div>
+                            <div><strong>Typical Range:</strong> ${refInfo.dosingRange}</div>
+                            <div><strong>Storage:</strong> ${refInfo.storage}</div>
+                            <div style="grid-column: 1 / -1;"><strong>Notes:</strong> ${refInfo.notes}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('dosingResults').innerHTML = `
+                <div class="results">
+                    <h3>${peptideName || 'Peptide'} Dosing Results</h3>
+                    <div class="result-grid" style="grid-template-columns: repeat(2, 1fr);">
+                        <div class="result-item">
+                            <div class="result-label">Volume to Inject</div>
+                            <div class="result-value">${volumeToInject.toFixed(3)}<span class="result-unit">mL</span></div>
+                            <div style="font-size: 0.875rem; color: var(--text-mid); margin-top: 0.25rem;">${units.toFixed(0)} units</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Weekly Total</div>
+                            <div class="result-value">${weeklyTotal.toFixed(2)}<span class="result-unit">${unit}</span></div>
+                            <div style="font-size: 0.875rem; color: var(--text-mid); margin-top: 0.25rem;">${frequency}x per week</div>
+                        </div>
+                    </div>
+                    
+                    <div class="syringe-container">
+                        <div class="syringe-title">💉 Fill to ${volumeToInject.toFixed(3)} mL (${units.toFixed(0)} units)</div>
+                        <div class="syringe">
+                            <div class="syringe-body"></div>
+                            <div class="syringe-liquid" style="width: ${liquidWidth}px;"></div>
+                            <div class="syringe-markings">
+                                <div class="marking">0</div>
+                                <div class="marking">0.1</div>
+                                <div class="marking">0.2</div>
+                                <div class="marking">0.3</div>
+                                <div class="marking">0.4</div>
+                                <div class="marking">0.5</div>
+                                <div class="marking">0.6</div>
+                                <div class="marking">0.7</div>
+                                <div class="marking">0.8</div>
+                                <div class="marking">0.9</div>
+                                <div class="marking">1.0</div>
+                            </div>
+                        </div>
+                    </div>
+                    ${referenceHTML}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
